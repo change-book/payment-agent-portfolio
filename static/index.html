@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支付领域 AI Agent · 作品集</title>
+<style>
+  :root {
+    --bg: #0b1020; --bg2: #121a30; --panel: #161f38; --panel2: #1c2748;
+    --line: #2a375c; --text: #e8edf7; --muted: #93a2c4; --dim: #64739a;
+    --cyan: #38d6c4; --blue: #5b9dff; --gold: #f5b951; --red: #ff6b81; --green: #4fd28a;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(160deg, #0b1020, #0d1428 60%, #0b1020); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65; min-height: 100vh; }
+  a { color: var(--cyan); }
+
+  header { border-bottom: 1px solid var(--line); background: rgba(11,16,32,.9); position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(10px); }
+  .hd { max-width: 1160px; margin: 0 auto; padding: 18px 22px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .logo { font-size: 20px; font-weight: 800; letter-spacing: .5px; }
+  .logo b { color: var(--cyan); }
+  .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 3px 12px; }
+  .mode { margin-left: auto; font-size: 12px; color: var(--green); border: 1px solid #245c43; background: #122d22;
+    border-radius: 20px; padding: 3px 12px; }
+  .mode::before { content: "●"; margin-right: 6px; }
+
+  nav { display: flex; gap: 6px; max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+  nav button { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted);
+    padding: 12px 16px; font-size: 14px; cursor: pointer; font-weight: 600; }
+  nav button:hover { color: var(--text); }
+  nav button.on { color: var(--cyan); border-bottom-color: var(--cyan); }
+
+  main { max-width: 1160px; margin: 0 auto; padding: 30px 22px 70px; }
+  .view { display: none; } .view.on { display: block; }
+
+  .hero { padding: 26px 0 10px; }
+  .hero h1 { font-size: 34px; margin: 0 0 12px; line-height: 1.25; }
+  .hero h1 span { color: var(--cyan); }
+  .hero p { color: var(--muted); font-size: 16px; max-width: 860px; margin: 0 0 8px; }
+  .kicker { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
+  .card { background: linear-gradient(150deg, var(--panel), var(--bg2)); border: 1px solid var(--line);
+    border-radius: 14px; padding: 24px; position: relative; overflow: hidden; }
+  .card::after { content: ""; position: absolute; right: -30px; top: -30px; width: 130px; height: 130px;
+    background: radial-gradient(circle, rgba(56,214,196,.12), transparent 70%); }
+  .card .no { font-family: var(--mono); color: var(--cyan); font-size: 13px; }
+  .card h3 { margin: 8px 0 8px; font-size: 21px; }
+  .card p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-size: 12px; color: var(--blue); border: 1px solid #2c4577; background: #16233f;
+    border-radius: 6px; padding: 3px 9px; }
+  .card button { margin-top: 18px; width: 100%; }
+
+  .flow { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+  .flow h3 { margin: 0 0 16px; font-size: 16px; }
+  .steps { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+  .step { flex: 1; min-width: 130px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px; font-size: 13px; }
+  .step b { display: block; color: var(--cyan); font-family: var(--mono); margin-bottom: 6px; }
+  .step span { color: var(--muted); }
+  .arrow { align-self: center; color: var(--dim); font-size: 20px; }
+
+  .note { margin-top: 18px; font-size: 13px; color: var(--dim); border-left: 3px solid var(--gold);
+    padding: 8px 14px; background: rgba(245,185,81,.06); }
+
+  .grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .panel h3 { margin: 0 0 16px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .panel h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+  input, select { width: 100%; background: var(--bg2); border: 1px solid var(--line); color: var(--text);
+    border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+  input:focus, select:focus { outline: none; border-color: var(--cyan); }
+  button { background: linear-gradient(135deg, #1f9d92, #2b7fd4); color: #fff; border: none; border-radius: 8px;
+    padding: 11px 16px; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform .1s, opacity .2s; }
+  button:hover { opacity: .9; } button:active { transform: translateY(1px); }
+  button.ghost { background: var(--panel2); border: 1px solid var(--line); color: var(--text); }
+  .btnrow { display: flex; gap: 10px; margin-top: 20px; } .btnrow button { flex: 1; }
+  .hint { font-size: 12px; color: var(--dim); margin-top: 10px; line-height: 1.5; }
+
+  .result { min-height: 200px; }
+  .empty { color: var(--dim); text-align: center; padding: 70px 20px; font-size: 14px; }
+  .report { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 22px 26px; }
+  .report h1 { font-size: 20px; margin: 0 0 14px; }
+  .report h2 { font-size: 16px; margin: 24px 0 10px; padding-bottom: 7px; border-bottom: 1px solid var(--line); color: var(--cyan); }
+  .report h3 { font-size: 14px; margin: 16px 0 8px; color: var(--blue); }
+  .report p { font-size: 14px; margin: 6px 0; }
+  .report ul, .report ol { font-size: 14px; padding-left: 22px; }
+  .report li { margin: 4px 0; }
+  .report blockquote { margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--blue);
+    background: rgba(91,157,255,.08); color: var(--muted); font-size: 13px; }
+  .report code { font-family: var(--mono); font-size: 12px; background: #0d1428; padding: 1px 5px; border-radius: 4px; color: var(--gold); }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  .report table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .report th { text-align: left; background: var(--panel2); color: var(--cyan); padding: 9px 12px; white-space: nowrap; }
+  .report td { padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  .report tr:hover td { background: rgba(91,157,255,.05); }
+
+  .compare { margin-top: 22px; }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cmp-table th { text-align: left; padding: 12px; color: var(--cyan); background: var(--panel2); border-bottom: 2px solid var(--line); }
+  .cmp-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); }
+  .cmp-table tr.win td { background: rgba(56,214,196,.08); }
+  .badge { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 6px; }
+  .badge.cost { color: var(--gold); background: #3a2c12; }
+  .badge.success { color: var(--green); background: #143a2a; }
+  .badge.balanced { color: var(--cyan); background: #123a38; }
+  .primary { color: var(--text); font-weight: 700; }
+
+  .trace { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .trace div { padding: 3px 0; }
+  .spin { color: var(--cyan); font-size: 13px; }
+  footer { text-align: center; color: var(--dim); font-size: 12px; padding: 30px 20px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .cards, .grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 26px; }
+    .arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo">支付领域 <b>AI Agent</b> 作品集</div>
+    <div class="tag">工具调用 · 通道路由 · 异常排查</div>
+    <div class="mode">DEMO · 规则模式 · 零成本</div>
+  </div>
+  <nav>
+    <button class="on" data-v="home">概览</button>
+    <button data-v="route">支付通道智能路由</button>
+    <button data-v="anomaly">交易异常排查 Copilot</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 概览 -->
+  <section class="view on" id="home">
+    <div class="hero">
+      <div class="kicker">10 年支付业务底子 × AI Agent 工程能力</div>
+      <h1>把收单排障和路由决策，<br><span>做成可查、可解释、可评估的 Agent</span></h1>
+      <p>两个项目共用一套架构：<b>工具层只提供事实，LLM 负责决策</b>。业务知识（ISO 8583 / DE39 / MCC 三档费率 / 日累计限额 / 封顶计费）固化在工具里，模型幻想不出码义和费率——金融场景里，这比"能聊天"重要得多。</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="no">PROJECT 01 · 事前</div>
+        <h3>支付通道智能路由 Agent</h3>
+        <p>输入 MCC / 卡组织 / 金额，Agent 查 7 个工具，权衡费率、成功率、封顶规则与日累计限额，给出主备通道并构造 ISO 8583 报文。</p>
+        <div class="chips">
+          <span class="chip">Function Calling</span><span class="chip">三策略加权</span>
+          <span class="chip">ISO 8583</span><span class="chip">MCC 三档费率</span><span class="chip">PAN 脱敏</span>
+        </div>
+        <div class="btnrow"><button onclick="go('route')">打开路由演示 →</button></div>
+      </div>
+      <div class="card">
+        <div class="no">PROJECT 02 · 事后</div>
+        <h3>交易异常排查 Copilot</h3>
+        <p>输入 DE39 响应码 + 8583 字段，Agent 查码库、核字段、看通道、查案例、对流水，输出带工具依据的根因排序与处置建议。</p>
+        <div class="chips">
+          <span class="chip">30 个 DE39 码</span><span class="chip">字段一致性</span>
+          <span class="chip">单边账识别</span><span class="chip">历史案例库</span><span class="chip">反向验证</span>
+        </div>
+        <div class="btnrow"><button onclick="go('anomaly')">打开排查演示 →</button></div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <h3>两个项目合起来 = 一笔交易的完整闭环</h3>
+      <div class="steps">
+        <div class="step"><b>01</b><span>交易进来 → 路由 Agent 选通道、算手续费、组 8583 报文</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>02</b><span>交易失败 → Copilot 查码义、核字段、看通道、对流水</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>03</b><span>给出根因排序 + 是否重试 / 是否冲正 / 是否升级机构</span></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>关于数据：</b>响应码、费率、限额、通道事件、案例、对账结果均为演示数据，业务字段结构参考真实收单接入参数。生产环境须替换收单机构实际协议与流水系统，工具 schema 不变。
+    </div>
+  </section>
+
+  <!-- 支付路由 -->
+  <section class="view" id="route">
+    <div class="grid">
+      <div class="panel">
+        <h3><span class="dot"></span>交易参数</h3>
+        <label>MCC 商户类别</label>
+        <select id="r-mcc"></select>
+        <label>卡组织</label>
+        <select id="r-scheme">
+          <option>UnionPay</option><option>Visa</option><option>MasterCard</option><option>JCB</option><option>Amex</option>
+        </select>
+        <label>交易金额（元）</label>
+        <input id="r-amount" type="number" value="3000" min="1">
+        <label>当日已累计（元）</label>
+        <input id="r-daily" type="number" value="0" min="0">
+        <label>路由策略</label>
+        <select id="r-strategy">
+          <option value="cost_first">cost_first · 手续费优先</option>
+          <option value="success_first">success_first · 成功率优先</option>
+          <option value="balanced" selected>balanced · 期望成本优先（默认）</option>
+        </select>
+        <div class="btnrow">
+          <button onclick="doRoute()">生成路由报告</button>
+          <button class="ghost" onclick="doCompare()">三策略对比</button>
+        </div>
+        <div class="hint">试试：MCC 7013 房产 + ¥50000 看封顶计费；或把当日已累计设为 190000 看日累计限额如何剔通道。</div>
+      </div>
+      <div class="panel result">
+        <div class="empty" id="r-empty">点击「生成路由报告」查看完整决策过程 →</div>
+        <div id="r-out" style="display:none">
+          <div class="report" id="r-report"></div>
+          <div class="trace" id="r-trace"></div>
+        </div>
+        <div class="compare" id="r-cmp" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 异常排查 -->
+  <section class="view" id="anomaly">
+    <div class="grid">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--gold)"></span>排查场景</h3>
+        <label>选择一个预置场景</label>
+        <select id="a-scenario"></select>
+        <div class="btnrow"><button onclick="doAnomaly()">生成排查报告</button></div>
+        <div class="hint">每个场景都带真实业务线索：BIN 与卡组织不符、明文卡号、单边账、通道降级、维护窗口、DE4 金额错误……报告会按「硬证据 → 码义归因 → 通道/对账」排序根因。</div>
+      </div>
+      <div class="panel result">
+        <div class="empty" id="a-empty">点击「生成排查报告」查看根因排序 →</div>
+        <div id="a-out" style="display:none">
+          <div class="report" id="a-report"></div>
+          <div class="trace" id="a-trace"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>支付领域 AI Agent 作品集 · 所有输出来自工具事实，根因与决策可追溯 · 演示数据，非生产系统</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function go(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.remove('on'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('route').classList.toggle('on', v === 'route');
+  $('anomaly').classList.toggle('on', v === 'anomaly');
+  $('home').classList.toggle('on', v === 'home');
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.v));
+
+function traceHtml(list) {
+  if (!list || !list.length) return '';
+  return '<div style="color:var(--dim);margin-top:18px;font-size:12px">工具调用轨迹：</div>' +
+    list.map(t => '<div>› ' + t.replace(/</g,'&lt;') + '</div>').join('');
+}
+async function post(path, body) {
+  const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  return await r.json();
+}
+
+async function doRoute() {
+  $('r-empty').style.display = 'none'; $('r-cmp').style.display = 'none';
+  $('r-out').style.display = 'block';
+  $('r-report').innerHTML = '<p class="spin">正在生成路由报告…</p>';
+  $('r-trace').innerHTML = '';
+  try {
+    const d = await post('/api/route', {
+      mcc: $('r-mcc').value, scheme: $('r-scheme').value,
+      amount: $('r-amount').value, daily_used: $('r-daily').value, strategy: $('r-strategy').value
+    });
+    if (d.error) throw new Error(d.error);
+    $('r-report').innerHTML = d.html;
+    $('r-trace').innerHTML = traceHtml(d.trace);
+  } catch (e) { $('r-report').innerHTML = '<p style="color:var(--red)">出错：' + e.message + '</p>'; }
+}
+
+async function doCompare() {
+  $('r-empty').style.display = 'none'; $('r-out').style.display = 'none';
+  const box = $('r-cmp'); box.style.display = 'block';
+  box.innerHTML = '<p class="spin">正在跑三种策略对比…</p>';
+  try {
+    const d = await post('/api/compare', {
+      mcc: $('r-mcc').value, scheme: $('r-scheme').value,
+      amount: $('r-amount').value, daily_used: $('r-daily').value
+    });
+    if (d.error) throw new Error(d.error);
+    const badge = {cost_first:'cost', success_first:'success', balanced:'balanced'};
+    const rows = d.rows.map(r => `<tr><td><span class="badge ${badge[r.strategy]}">${r.strategy}</span></td>` +
+      `<td class="primary">${r.primary}</td><td>¥${r.fee}</td><td>¥${r.expected}</td></tr>`).join('');
+    box.innerHTML = `<div class="panel" style="background:var(--bg2)"><h3>同一笔交易 · 三种策略 · 不同主通道</h3>` +
+      `<div class="table-wrap"><table class="cmp-table"><thead><tr><th>策略</th><th>主通道</th><th>手续费</th><th>期望成本</th></tr></thead>` +
+      `<tbody>${rows}</tbody></table></div><div class="hint">期望成本 = 手续费 + 失败惩罚 ×(1−成功率)。balanced 把"失败概率"折算成成本，因此在手续费和成功率之间取平衡——这就是为什么它的主通道和另外两种都不同。</div></div>`;
+  } catch (e) { box.innerHTML = '<p style="color:var(--red)">出错：' + e.message + '</p>'; }
+}
+
+async function doAnomaly() {
+  $('a-empty').style.display = 'none'; $('a-out').style.display = 'block';
+  $('a-report').innerHTML = '<p class="spin">正在生成排查报告…</p>';
+  $('a-trace').innerHTML = '';
+  try {
+    const d = await post('/api/anomaly', {scenario: $('a-scenario').value});
+    if (d.error) throw new Error(d.error);
+    $('a-report').innerHTML = d.html;
+    $('a-trace').innerHTML = traceHtml(d.trace);
+  } catch (e) { $('a-report').innerHTML = '<p style="color:var(--red)">出错：' + e.message + '</p>'; }
+}
+
+async function init() {
+  try {
+    const m = await (await fetch('/api/meta')).json();
+    $('r-mcc').innerHTML = m.mcc.map(x => `<option value="${x.id}">${x.id} ${x.name}</option>`).join('');
+    $('a-scenario').innerHTML = m.scenarios.map(x => `<option value="${x.id}">${x.desc}</option>`).join('');
+    $('r-mcc').value = '5812';
+  } catch (e) { console.error(e); }
+}
+init();
+</script>
+</body>
+</html>

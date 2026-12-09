@@ -1,0 +1,27 @@
+# Python 编译产物
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 环境变量与密钥（绝不提交）
+.env
+.env.*
+!.env.example
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 运行时输出与临时文件
+output/
+_check.json
+_r.json
+*.log
+*.tmp
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
